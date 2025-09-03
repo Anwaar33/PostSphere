@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace PostSphere
 {
     public class Program
@@ -5,6 +7,9 @@ namespace PostSphere
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddDbContext<Data.AppDbContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("AppString")));
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
